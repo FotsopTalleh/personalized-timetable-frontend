@@ -1,0 +1,63 @@
+
+## 🎨 Frontend Implementation
+
+Now let's create the frontend:
+
+**personalized-timetable-frontend/index.html**
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personalized Timetable Generator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Personalized Timetable Generator</h1>
+            <p>Upload your Faculty Timetable and Form B PDFs to generate your personalized timetable</p>
+        </header>
+
+        <main>
+            <div class="upload-section">
+                <div class="file-input-group">
+                    <label for="faculty-timetable">Faculty Timetable PDF:</label>
+                    <input type="file" id="faculty-timetable" accept=".pdf" required>
+                    <small>Upload the complete faculty timetable PDF</small>
+                </div>
+
+                <div class="file-input-group">
+                    <label for="form-b">Form B PDF:</label>
+                    <input type="file" id="form-b" accept=".pdf" required>
+                    <small>Upload your personal Form B PDF</small>
+                </div>
+
+                <button id="generate-btn" class="generate-btn">Generate Timetable</button>
+            </div>
+
+            <div id="loading" class="loading hidden">
+                <div class="spinner"></div>
+                <p>Processing your PDFs and generating timetable...</p>
+            </div>
+
+            <div id="error" class="error hidden">
+                <p id="error-message"></p>
+            </div>
+
+            <div id="timetable-section" class="timetable-section hidden">
+                <div class="timetable-header">
+                    <h2>Your Personalized Timetable</h2>
+                    <button id="download-btn" class="download-btn">Download PDF</button>
+                </div>
+                <div id="timetable-container" class="timetable-container">
+                    <!-- Timetable will be rendered here by JavaScript -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
